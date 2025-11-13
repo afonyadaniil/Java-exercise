@@ -1,0 +1,27 @@
+package ru.jumagalief.other;
+
+import package ru.jumagalief.exceptions.*;
+
+public class Connection{
+    private String addres;
+    private boolean isOpen;
+    private final Random random = new Random();
+    
+    public Connection(String addres){
+        this.addres = addres;
+        isOpen = true;
+    }
+    
+    public void close(){
+        isOpen = false;
+    }
+    
+    public String getData(){
+        if (isOpen){
+            if (random.nextBoolean()) return "testconnection";
+            else throw new ConnectionFailedException(address);
+        }
+        else return new ResourceClosedException();
+        
+    }
+}
