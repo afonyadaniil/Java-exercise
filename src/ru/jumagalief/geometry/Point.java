@@ -5,6 +5,16 @@ public sealed class Point permits SubPoint {
     int x;
     int y;
 
+    public boolean equals(Object obj){
+        if (!(obj instanceof Point)) return false;
+        Point p = (Point) obj;
+        return x == p.x && y == p.y;
+
+    }
+    public int hashCode(){
+        return java.util.Objects.hash(super.hashCode(), x, y);
+    }
+
     public String toString(){
         return ("(" + x + ";" + y + ")");
     }

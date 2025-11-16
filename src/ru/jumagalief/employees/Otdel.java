@@ -30,7 +30,6 @@ public class Otdel {
         }
 
         sotrudniks.add(sotrudnik);
-        sotrudnik.setOtdel(this);
     }
 
 

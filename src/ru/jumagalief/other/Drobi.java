@@ -1,6 +1,6 @@
 package ru.jumagalief.other;
 
-public class Drobi extends Number{
+public class Drobi extends Number implements Cloneable{
     private final int topNumber;
     private final int botNumber;
 
@@ -27,9 +27,20 @@ public class Drobi extends Number{
         this(0, 1);
     }
 
+    public boolean equals(Object object) {
+        if (!(object instanceof Drobi)) return false;
+        Drobi drobi = (Drobi) object;
+        return topNumber == drobi.topNumber && botNumber == drobi.botNumber;
+    }
 
+    public int hashCode() {
+        return java.util.Objects.hash(super.hashCode(), topNumber, botNumber);
+    }
 
-
+    @Override
+    public Drobi clone(){
+        return new Drobi(topNumber,botNumber);
+    }
 
     @Override
     public int intValue() {

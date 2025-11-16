@@ -1,6 +1,6 @@
 package ru.jumagalief.exceptions;
 
-class InvalidGradeException extends RuntimeException {
+public class InvalidGradeException extends RuntimeException {
     public InvalidGradeException() {
         super();
     }

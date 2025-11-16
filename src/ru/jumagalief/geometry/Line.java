@@ -1,8 +1,21 @@
 package ru.jumagalief.geometry;
 
+import java.util.Objects;
+
 public class Line implements Lengthable, Breakable {
     private Point start;
     private Point end;
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof Line line)) return false;
+        return ((Objects.equals(start, line.start) && Objects.equals(end, line.end)) || (Objects.equals(start, line.end) && Objects.equals(end, line.start)));
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(start, end);
+    }
 
     public Line(Point start, Point end) {
         this.start = new Point(start.x,start.y);
